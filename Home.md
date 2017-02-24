@@ -3,7 +3,7 @@ This page is aimed at developers. It does not tell you how to install or use ids
 # What to do
 Install an icat.server configured as described at https://github.com/icatproject/icat.server/wiki
 
-Install an ids.storage_test. This is a variant of the ids.storage_file which has never been released as it is only used in developemnt. It reads from a file ~/reliability which contains a number between 0.0 and 1.0 giving the probability that a requested operation will succeed. If it is zero then all calls will generate IOExceptions. The reliability file is modified as needed by the tests. In practice it is only set to 0 or 1 as tests with indeterminate results are difficult to write.
+Install an ids.storage_test. This is a variant of the ids.storage_file which has never been released as it is only used in development. It reads from a file ~/reliability which contains a number between 0.0 and 1.0 giving the probability that a requested operation will succeed. If it is zero then all calls will generate IOExceptions. The reliability file is modified as needed by the tests. In practice it is only set to 0 or 1 as tests with indeterminate results are difficult to write.
   
 Install an ids.server
 
