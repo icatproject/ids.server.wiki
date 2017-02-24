@@ -1,0 +1,12 @@
+# Purpose
+This page is aimed at developers. It does not tell you how to install or use ids.server but how to test any modifications you may make. The build and test relies upon maven - so there is a pom.xml in the top directory. You may choose to develop with an IDE; both Eclipse and NetBeans work with maven however no artefacts from these IDEs are stored in GitHub.
+# What to do
+Install an icat.server configured as described at https://github.com/icatproject/icat.server/wiki
+
+Install an ids.storage_test. This is a variant of the ids.storage_file which has never been released as it is only used in developemnt. It reads from a file ~/reliability which contains a number between 0.0 and 1.0 giving the probability that a requested operation will succeed. If it is zero then all calls will generate IOExceptions. The reliability file is modified as needed by the tests. In practice it is only set to 0 or 1 as tests with indeterminate results are difficult to write.
+  
+Install an ids.server
+
+When you run maven it will attempt to deploy to glassfish. For this to work you must have asadmin in your path and have one domain configured to run on port 4848. It is deployed with --force=true so that it should overwrite anything currently deployed. Currently it uses whatever configuration files are found in the domains config directory. This will change shortly when we move to packaging property files with the application.
+
+Rather than running mvn install you may prefer to run mvn install -DskipTests and then run the tests from your IDE in which case you should ensure that serverUrl, luceneUrl and serverCert are set as system properties. When running from maven, the properties are taken from the ~/.m2/settings.xml as environment variables and passed into the tests as system properties. 
