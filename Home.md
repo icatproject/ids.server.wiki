@@ -38,7 +38,7 @@ cd ids.storage_test
 Next, we need to compile the package and extract the files to our install directory.
 
 ```
-mvn compile
+mvn package
 cd ~/install
 unzip ~/code/ids.storage_test/target/ids.storage_test-1.0.0-SNAPSHOT-distro.zip
 cd ids.storage_test
