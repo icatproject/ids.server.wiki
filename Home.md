@@ -27,7 +27,7 @@ These instructions follow on from the [Vagrant installation tutorial](https://gi
 
 Assuming ICAT server and authn.db are installed as per the instructions above, it is now necessary to install an IDS storage plugin. After that it will be possible to do a `mvn install` on the main IDS server code to compile, deploy and test it.
 
-Note that there are two ICAT user accounts required for the IDS tests to run. These are configured in the `src/test/resources/test.properties` file and by default have the username/passwords root/password and guest/guess. So if you haven't already set up any users in the DB authenicator that you installed, you need to connect to the database specified in the authn.db setup.properties file and add a row for each of these users.
+Note that there are two ICAT user accounts required for the IDS server tests to run. These are configured in the `src/test/resources/test.properties` file (of the IDS server component) and by default have the username/passwords root/password and guest/guess. So if you haven't already set up any users in the DB authenicator that you installed, you need to connect to the database specified in the authn.db setup.properties file and add a row for each of these users.
 
 Also, before going any further, ensure that any previous versions of IDS server are not deployed by using the `undeploy` command e.g.
 
