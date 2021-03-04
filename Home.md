@@ -25,9 +25,11 @@ These instructions follow on from the [Vagrant installation tutorial](https://gi
 
 ## Overview
 
-Following on from building ICAT server, next it is time to build IDS server. If you haven't built ICAT server, then please either run through that tutorial first or ensure that the `authn.db` plugin is setup according to that page and that your ICAT server is configured with `db/root` as a `rootUserName` in ICAT server's `run.properties`.
+Assuming ICAT server and authn.db are installed as per the instructions above, it is now necessary to install an IDS storage plugin. After that it will be possible to do a `mvn install` on the main IDS server code to compile, deploy and test it.
 
-Before beginning, ensure that any previous versions of IDS server are not deployed by using the `undeploy` command e.g.
+Note that there are two ICAT user accounts required for the IDS tests to run. These are configured in the `src/test/resources/test.properties` file and by default have the username/passwords root/password and guest/guess. So if you haven't already set up any users in the DB authenicator that you installed, you need to connect to the database specified in the authn.db setup.properties file and add a row for each of these users.
+
+Also, before going any further, ensure that any previous versions of IDS server are not deployed by using the `undeploy` command e.g.
 
 ```
 asadmin undeploy ids.server-1.9.0
@@ -103,10 +105,19 @@ mkdir -p ~/test/data/ids/archive
 mkdir -p ~/test/data/ids/cache
 ```
 
-## Build and run tests
+## Build and run tests for IDS server
 
-Everything should now be set up to be able to build the IDS server and run the associated tests. Using the command below will build, deploy and test the source code.
+Everything should now be set up to be able to build the IDS server and run the associated tests. 
 
+If you don't already have a copy of the IDS server code that you are ready to build and test then the following commands will get the latest copy:
+
+```
+cd ~/code
+git clone https://github.com/icatproject/ids.server.git
+cd ids.server
+```
+
+Using the command below will build, deploy and test the source code.
 
 ```mvn install```
 
