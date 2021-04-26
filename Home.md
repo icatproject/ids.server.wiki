@@ -7,7 +7,7 @@ Running the IDS tests includes deleting the contents of various folders used by 
 # What to do
 **Install an icat.server** configured as described at https://github.com/icatproject/icat.server/wiki
 
-Following the ICAT Server tutorial, you will need to complete the steps up to and including installing the ICAT server component. You will need a Linux machine (possibly Vagrant as in the tutorial), a JDK, MariaDB and Payara installed, the authn.db authenticator (**not** authn.simple as per the ICAT tutorial), the icat.lucene and icat.server components.
+Following the ICAT Server tutorial, you will need to complete the steps up to and including installing the ICAT server component. You will need a Linux machine (possibly Vagrant as in the tutorial), a JDK, MariaDB and Payara installed, the authn.db authenticator (**not** authn.simple as per the ICAT tutorial), the icat.lucene and icat.server components. The tests need some user accounts to be setup in the authn.db authenticator. For your convenience, a SQL script creating the required entries in the authn.db database is provided in the file `src/test/resources/add-test-accounts.sql`.
 
 **Install an ids.storage_test.** (see [section below](#installing-idsstorage_test) for more details)
 
